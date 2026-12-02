@@ -7,7 +7,7 @@ use JPry\AdventOfCode\y2026\day02\Solver;
 
 describe('Part 1', function () {
 	it('should get the correct result for the test input', function () {
-		$solver = new Solver();
+		$solver = solver(Solver::class);
 
 		$result = $solver->part1(PuzzleInput::fromString('obbvb'));
 		expect($result)->toBe(16);
@@ -23,7 +23,7 @@ describe('Part 1', function () {
 	});
 
 	it('should get the correct result for the real input', function () {
-		$result = (new Solver())->part1(PuzzleInput::forDay(2026, 2));
+		$result = solver(Solver::class)->part1(PuzzleInput::forDay(2026, 2));
 		expect($result)->toBe(3840);
 		printResult($result, __FILE__);
 	});
@@ -31,7 +31,7 @@ describe('Part 1', function () {
 
 describe('Part 2', function () {
 	it('should get the correct result for the test input', function () {
-		$solver = new Solver();
+		$solver = solver(Solver::class);
 
 		$result = $solver->part2(PuzzleInput::fromString('rybryb'));
 		expect($result)->toBe(32);
@@ -47,7 +47,7 @@ describe('Part 2', function () {
 	});
 
 	it('should get the correct result for the real input', function () {
-		$result = (new Solver())->part2(PuzzleInput::forDay(2026, 2));
+		$result = solver(Solver::class)->part2(PuzzleInput::forDay(2026, 2));
 		expect($result)->toBe(6493);
 		printResult($result, __FILE__);
 	});
