@@ -13,37 +13,45 @@ use JPry\AdventOfCode\DayPuzzle;
 class Solver extends DayPuzzle
 {
 	private bool $doSprite = false;
+	private ?int $cycles = null;
 
 	public function runTests()
 	{
-		$this->part1Logic($this->getHandleForFile('test'), 220);
+		$this->cycles = 220;
+		$this->part1Logic($this->getHandleForFile('test'));
 		$this->doSprite = true;
-		$this->part1Logic($this->getHandleForFile('test'), 240);
+		$this->cycles = 240;
+		$this->part1Logic($this->getHandleForFile('test'));
 	}
 
 	protected function part1()
 	{
-		$this->part1Logic($this->getHandleForFile(), 220);
+		$this->cycles = 220;
+		$this->part1Logic($this->getHandleForFile());
 	}
 
 	protected function part2()
 	{
 		$this->doSprite = true;
-		$this->part1Logic($this->getHandleForFile(), 240);
+		$this->cycles = 240;
+		$this->part1Logic($this->getHandleForFile());
 	}
 
 	/**
 	 * @param resource $input
 	 * @return void
 	 */
-	protected function part1Logic($input, $cycles)
+	protected function part1Logic($input)
 	{
 		$cycle = 1;
 		$x = 1;
 		$strengths = [];
 		$nextRead = 1;
 		$add = 0;
-		$instruction = $this->getInstruction(trim(fgets($input)));
+		$instruction = $input
+				|> fgets(...)
+				|> trim(...)
+				|> $this->getInstruction(...);
 
 		do {
 			// Start of cycle
@@ -80,7 +88,7 @@ class Solver extends DayPuzzle
 				}
 				$instruction = $this->getInstruction(trim($line));
 			}
-		} while ($cycle <= $cycles);
+		} while ($cycle <= $this->cycles);
 
 		fclose($input);
 
