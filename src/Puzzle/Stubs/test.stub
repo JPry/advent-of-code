@@ -7,22 +7,22 @@ use JPry\AdventOfCode\y{{YEAR}}\day{{DAY}}\Solver;
 
 describe('Part 1', function () {
 	it('should get the correct result for the test input', function () {
-		$result = (new Solver())->part1(PuzzleInput::forDay({{YEAR}}, {{DAY_NUMBER}}, 'test'));
+		$result = solver(Solver::class)->part1(PuzzleInput::forDay({{YEAR}}, {{DAY_NUMBER}}, 'test'));
 	})->todo(note: 'Need to write this test');
 
 	it('should get the correct result for the real input', function () {
-		$result = (new Solver())->part1(PuzzleInput::forDay({{YEAR}}, {{DAY_NUMBER}}));
+		$result = solver(Solver::class)->part1(PuzzleInput::forDay({{YEAR}}, {{DAY_NUMBER}}));
 		printResult($result, __FILE__);
 	})->todo(note: 'Need to write this test');
 });
 
 describe('Part 2', function () {
 	it('should get the correct result for the test input', function () {
-		$result = (new Solver())->part2(PuzzleInput::forDay({{YEAR}}, {{DAY_NUMBER}}, 'test'));
+		$result = solver(Solver::class)->part2(PuzzleInput::forDay({{YEAR}}, {{DAY_NUMBER}}, 'test'));
 	})->todo(note: 'Need to write this test');
 
 	it('should get the correct result for the real input', function () {
-		$result = (new Solver())->part2(PuzzleInput::forDay({{YEAR}}, {{DAY_NUMBER}}));
+		$result = solver(Solver::class)->part2(PuzzleInput::forDay({{YEAR}}, {{DAY_NUMBER}}));
 		printResult($result, __FILE__);
 	})->todo(note: 'Need to write this test');
 });
