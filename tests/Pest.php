@@ -1,5 +1,8 @@
 <?php
 
+use JPry\AdventOfCode\Solution;
+use JPry\AdventOfCode\Tests\Support\SolverDebugPlugin;
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -59,4 +62,27 @@ function printResult(mixed $result, string $file): void
 		$result,
 		PHP_EOL
 	);
+}
+
+/**
+ * Returns the same instance for each class unless `$fresh` is true. Debug output is written to
+ * STDERR when Pest runs with `--solver-debug`.
+ *
+ * @template T of Solution
+ * @param class-string<T> $class
+ * @return T
+ */
+function solver(string $class, bool $fresh = false): Solution
+{
+	static $instances = [];
+
+	if ($fresh || !isset($instances[$class])) {
+		$instances[$class] = new $class();
+
+		if (SolverDebugPlugin::$enabled) {
+			$instances[$class]->setDebugger(fn(string $message) => fwrite(STDERR, $message . PHP_EOL));
+		}
+	}
+
+	return $instances[$class];
 }
