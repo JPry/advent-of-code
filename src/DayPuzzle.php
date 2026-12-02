@@ -3,7 +3,7 @@
 namespace JPry\AdventOfCode;
 
 use AllowDynamicProperties;
-use Symfony\Component\Console\Output\OutputInterface;
+use Tempest\Console\Console;
 
 #[AllowDynamicProperties]
 abstract class DayPuzzle
@@ -13,9 +13,9 @@ abstract class DayPuzzle
 	 */
 	protected ?Input $input;
 
-	protected ?OutputInterface $output;
+	protected ?Console $output;
 
-	public function __construct(?OutputInterface $output = null, ?Input $input = null)
+	public function __construct(?Console $output = null, ?Input $input = null)
 	{
 		if (null === $input) {
 			$location = sprintf(
@@ -33,10 +33,10 @@ abstract class DayPuzzle
 
 	protected function writeln(...$messages)
 	{
-		if ($this->output instanceof OutputInterface) {
-			$this->output->writeln(...$messages);
-		} else {
-			foreach ($messages as $message) {
+		foreach ($messages as $message) {
+			if ($this->output instanceof Console) {
+				$this->output->writeln((string) $message);
+			} else {
 				echo $message . PHP_EOL;
 			}
 		}

@@ -3,41 +3,38 @@ declare(strict_types=1);
 
 namespace JPry\AdventOfCode;
 
-use Symfony\Component\Console\Output\OutputInterface;
+use Closure;
 
-/**
- * Base class for puzzle solutions (2025 onward).
- *
- * A solution only turns input into answers: the runner (the `solve` command or a test)
- * is responsible for loading input, printing results, and timing.
- */
 abstract class Solution
 {
-	private ?OutputInterface $output = null;
+	/** @var (Closure(string): void)|null */
+	private ?Closure $debugger = null;
 
 	abstract public function part1(PuzzleInput $input): mixed;
 
 	abstract public function part2(PuzzleInput $input): mixed;
 
 	/**
-	 * Used by the runner so that debug() can write to the console.
+	 * @param (Closure(string): void)|null $debugger
 	 */
-	public function setOutput(?OutputInterface $output): static
+	public function setDebugger(?Closure $debugger): static
 	{
-		$this->output = $output;
+		$this->debugger = $debugger;
 
 		return $this;
 	}
 
 	/**
-	 * Write a debug message. Only shown when the command is run with -v (or more).
+	 * Shown by `solve -v`.
 	 */
 	protected function debug(string ...$messages): void
 	{
-		if ($this->output?->isVerbose()) {
-			foreach ($messages as $message) {
-				$this->output->writeln("<comment>{$message}</comment>");
-			}
+		if (null === $this->debugger) {
+			return;
+		}
+
+		foreach ($messages as $message) {
+			($this->debugger)($message);
 		}
 	}
 }

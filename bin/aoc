@@ -1,39 +1,15 @@
 #!/usr/bin/env php
 <?php
 
-use JPry\AdventOfCode\Command\CreateTest;
-use JPry\AdventOfCode\Command\DownloadInput;
-use JPry\AdventOfCode\Command\CreateDay;
-use JPry\AdventOfCode\Command\Solve;
-use Symfony\Component\Console\Application;
-use Symfony\Component\Console\Formatter\OutputFormatterStyle;
-use Symfony\Component\Console\Output\ConsoleOutput;
-use Symfony\Component\Dotenv\Dotenv;
+declare(strict_types=1);
+
+use Tempest\Console\ConsoleApplication;
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
-if (!file_exists(dirname(__DIR__) . '/.env')) {
-	throw new Exception('Please create the .env file by copying .env.sample');
-}
-
-(new Dotenv())
-	->usePutenv()
-	->load(dirname(__DIR__) . '/.env');
-
-$app = new Application('JPry Advent of Code', '1.1.0');
-$app->addCommands(
-	[
-		new DownloadInput(),
-		new CreateDay(),
-		new CreateTest(),
-		new Solve(),
-	]
-);
-
-// Set up the output formatter.
-$output = new ConsoleOutput();
-$output
-	->getFormatter()
-	->setStyle('warning', new OutputFormatterStyle('black', 'yellow'));
-
-$app->run(output: $output);
+ConsoleApplication::boot(
+	root: dirname(__DIR__),
+	internalStorage: dirname(__DIR__) . '/.tempest',
+	name: 'JPry Advent of Code',
+	loadBuiltInCommands: false,
+)->run();

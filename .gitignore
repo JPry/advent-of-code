@@ -5,3 +5,4 @@ input/**/input.txt
 input/**/part*.txt
 input/**/output*.txt
 input/**/human.txt
+/.tempest/
