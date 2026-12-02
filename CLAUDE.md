@@ -92,6 +92,10 @@ what a well-named method, property or parameter already says.
 - Pest: `vendor/bin/pest`. Suites in `phpunit.xml`: `Framework` (`tests/Framework`) and
   `Yearly Tests` (`tests/YearYYYY/DayDDTest.php`, datasets in `tests/YearYYYY/Datasets.php`).
   `printResult()` helper is in `tests/Pest.php`.
+- `solver(Solver::class)` (in `tests/Pest.php`) returns a shared `Solution` instance per class (`fresh: true` for a new one). With `vendor/bin/pest --solver-debug`
+  it sends `$this->debug()` output to STDERR. The flag is a local Pest plugin
+  (`tests/Support/SolverDebugPlugin.php`, registered under `extra.pest.plugins` in `composer.json`;
+  run `composer dump-autoload` after changing it). PHPUnit already uses `--debug`.
 - Pest 5. Known baseline: 2024 Day04 and Day06 tests fail (unfinished puzzles). Not regressions.
 - Command tests use `Tempest\Console\Testing\ConsoleTester` with a container from `Tempest::boot()`
   (see `tests/Framework/ConsoleCommandsTest.php`, which also restores PHPUnit's error handlers).
