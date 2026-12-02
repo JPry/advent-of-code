@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+
+namespace JPry\AdventOfCode\y{{YEAR}}\day{{DAY}};
+
+use JPry\AdventOfCode\PuzzleInput;
+use JPry\AdventOfCode\Solution;
+
+/**
+ * @link {{URL}}
+ */
+class Solver extends Solution
+{
+	public function part1(PuzzleInput $input): mixed
+	{
+		return null;
+	}
+
+	public function part2(PuzzleInput $input): mixed
+	{
+		return null;
+	}
+}

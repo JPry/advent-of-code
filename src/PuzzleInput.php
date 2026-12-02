@@ -4,20 +4,15 @@ declare(strict_types=1);
 namespace JPry\AdventOfCode;
 
 use InvalidArgumentException;
+use JPry\AdventOfCode\Puzzle\PuzzleDay;
 use Stringable;
 
-/**
- * Immutable wrapper around a puzzle's input text, with common parsing helpers.
- *
- * Solvers receive one of these and never need to touch the filesystem.
- */
 final class PuzzleInput implements Stringable
 {
 	private readonly string $raw;
 
 	public function __construct(string $raw)
 	{
-		// Normalize Windows line endings, and drop trailing whitespace/newlines.
 		$this->raw = rtrim(str_replace("\r\n", "\n", $raw));
 	}
 
@@ -27,9 +22,7 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * Load a file from disk.
-	 *
-	 * @throws InvalidArgumentException When the file does not exist.
+	 * @throws InvalidArgumentException
 	 */
 	public static function fromFile(string $path): self
 	{
@@ -41,9 +34,7 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * Load a file for a specific puzzle day, e.g. input/2025/03/test.txt.
-	 *
-	 * @param string $name The file name without extension ("input", "test", "test2", ...).
+	 * @param string $name File name without the .txt extension.
 	 */
 	public static function forDay(int|string $year, int|string $day, string $name = 'input'): self
 	{
@@ -52,12 +43,9 @@ final class PuzzleInput implements Stringable
 
 	public static function pathForDay(int|string $year, int|string $day, string $name = 'input'): string
 	{
-		return sprintf('%s/input/%d/%02d/%s.txt', dirname(__DIR__), (int) $year, (int) $day, $name);
+		return new PuzzleDay((int) $year, (int) $day)->inputPath($name);
 	}
 
-	/**
-	 * The full input, with trailing whitespace removed.
-	 */
 	public function raw(): string
 	{
 		return $this->raw;
@@ -74,9 +62,6 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * The input split into lines.
-	 *
-	 * @param bool $skipEmpty Whether to drop blank lines.
 	 * @return string[]
 	 */
 	public function lines(bool $skipEmpty = true): array
@@ -91,10 +76,8 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * Map each line through a callback.
-	 *
 	 * @template T
-	 * @param callable(string, int): T $callback Receives the line and its index.
+	 * @param callable(string $line, int $index): T $callback
 	 * @return T[]
 	 */
 	public function mapLines(callable $callback): array
@@ -105,7 +88,7 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * Blocks of input separated by blank lines, each as its own PuzzleInput.
+	 * Blocks separated by blank lines.
 	 *
 	 * @return self[]
 	 */
@@ -122,8 +105,6 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * Every integer (including negatives) found anywhere in the input.
-	 *
 	 * @return int[]
 	 */
 	public function ints(): array
@@ -134,8 +115,6 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * Every integer on each line, as one array per line.
-	 *
 	 * @return int[][]
 	 */
 	public function intsPerLine(): array
@@ -144,9 +123,7 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * The input as a 2D array of characters (or transformed cells).
-	 *
-	 * @param callable(string, int, int): mixed|null $cell Optional transform, receives (char, row, column).
+	 * @param callable(string $char, int $row, int $column): mixed|null $cell
 	 * @return array<int, array<int, mixed>>
 	 */
 	public function chars(?callable $cell = null): array
@@ -163,9 +140,7 @@ final class PuzzleInput implements Stringable
 	}
 
 	/**
-	 * The input as a Map (grid) of characters, or of transformed cells.
-	 *
-	 * @param callable(string, int, int): mixed|null $cell Optional transform, receives (char, row, column).
+	 * @param callable(string $char, int $row, int $column): mixed|null $cell
 	 */
 	public function grid(?callable $cell = null): Map
 	{
