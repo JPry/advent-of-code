@@ -60,7 +60,7 @@ class Point
 		return sprintf('%d,%d', $this->row, $this->column);
 	}
 
-	public function __call($name, $arguments)
+	public function __call(string $name, array $arguments)
 	{
 		switch($name) {
 			case 'north':
