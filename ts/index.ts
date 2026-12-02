@@ -1,5 +1,6 @@
 import {Command} from 'commander';
 import fs from 'fs';
+import { default as Map } from './utils/map.js';
 
 function getInputForDay(day: number, year: number, test: boolean = false, fileName?: string): string {
     const filePath = `${__dirname}/../input/${year}/${day}/${test ? 'test' : 'input'}.txt`;
@@ -15,6 +16,13 @@ function debugLog(message: string): void {
         console.debug(message);
     }
 }
+
+// Define a sum method on Array prototype for number arrays.
+Object.defineProperty(Array.prototype, 'sum', {
+    value: function(this: number[]): number {
+        return this.reduce((a, b) => a + b, 0);
+    }
+});
 
 const daySolvers: { [key: string]: DaySolver } = {
     '01': (input: DayInput) => {
@@ -181,6 +189,52 @@ const daySolvers: { [key: string]: DaySolver } = {
 
         console.log(`Part 1: Sum of invalid numbers: ${invalidNumbers.reduce((a, b) => a + b, 0)}`);
         console.log(`Part 2: Sum of invalid numbers (advanced criteria): ${part2InvalidNumbers.reduce((a, b) => a + b, 0)}`);
+    },
+    '03': (input: DayInput) => {
+        const lines = input.trim().split('\n');
+        const part1: number[] = [];
+        const part2: number[] = [];
+
+        lines.forEach((line) => {
+            // First, find the highest number that is line.length - 1 or earlier.
+            const firstNum = Math.max(...Array.from(line.slice(0, line.length - 1)).map((char) => parseInt(char, 10)).filter((num) => !isNaN(num)));
+
+            // Then, find the highest number that is after firstNum in the line.
+            const firstNumIndex = line.indexOf(firstNum.toString());
+            const secondNum = Math.max(...Array.from(line.slice(firstNumIndex + 1)).map((char) => parseInt(char, 10)).filter((num) => !isNaN(num)));
+
+            part1.push(parseInt(`${firstNum.toString() + secondNum.toString()}`, 10));
+        });
+
+        // @ts-ignore
+        console.log(`Part 1: total output joltage: ${part1.sum()}`);
+
+        lines.forEach((line) => {
+            // Now we need to find 12 digits in the line that form the largest possible number.
+            const numDigits = 12;
+            let i = 0;
+            let startingDigit = 0;
+            let digitString: string = '';
+
+            while (i < numDigits) {
+                // Find the highest digit that can be placed at the current position.
+                const num = Math.max(...Array.from(line.slice(startingDigit, line.length - numDigits)).map((char) => parseInt(char, 10)).filter((num) => !isNaN(num)));
+                digitString += num.toString();
+                startingDigit = line.indexOf(num.toString(), startingDigit) + 1;
+                i++;
+            }
+
+            part2.push(parseInt(digitString, 10));
+        });
+
+        // @ts-ignore
+        console.log(`Part 2: total output joltage: ${part2.sum()}`);
+    },
+    '04': (input: DayInput) => {
+        const map = new Map(input.trim().split('\n').map((line) => Array.from(line)));
+        const accessiblePoints = Map.createOfSize(map['map'].length, map['map'][0].length, 0);
+
+        
     },
 };
 
