@@ -32,7 +32,7 @@ class CreateDay extends Command
 	 *
 	 * @throws LogicException When the command name is empty
 	 */
-	public function __construct(string $name = null)
+	public function __construct(?string $name = null)
 	{
 		$this->baseDir = $this->getBaseDir();
 		parent::__construct($name);

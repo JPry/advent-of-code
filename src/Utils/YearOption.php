@@ -37,8 +37,8 @@ trait YearOption
 	 */
 	abstract public function addOption(
 		string $name,
-		array|string $shortcut = null,
-		int $mode = null,
+		array|string|null $shortcut = null,
+		?int $mode = null,
 		string $description = '',
 		mixed $default = null
 	): static;

@@ -37,7 +37,7 @@ trait DayArgument
 	 */
 	abstract public function addArgument(
 		string $name,
-		int $mode = null,
+		?int $mode = null,
 		string $description = '',
 		mixed $default = null
 	): static;
