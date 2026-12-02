@@ -178,43 +178,22 @@ declare(strict_types=1);
 
 namespace JPry\\AdventOfCode\\y{$year}\\template;
 
-use JPry\\AdventOfCode\\DayPuzzle;
+use JPry\\AdventOfCode\\PuzzleInput;
+use JPry\\AdventOfCode\\Solution;
 
 /**
- * Day Solver Class.
- *
  * @link https://adventofcode.com/{$year}/day/%DAY%
  */
-class Solver extends DayPuzzle
+class Solver extends Solution
 {
-	public function runTests()
+	public function part1(PuzzleInput \$input): mixed
 	{
-		\$data = \$this->getFileAsArray('test');
-		\$this->part1Logic(\$data);
-		\$this->part2Logic(\$data);
+		return null;
 	}
 
-	protected function part1()
+	public function part2(PuzzleInput \$input): mixed
 	{
-	}
-
-	protected function part2()
-	{
-	}
-
-	protected function part1Logic(\$input)
-	{
-
-	}
-
-	protected function part2Logic(\$input)
-	{
-
-	}
-
-	protected function getNamespace(): string
-	{
-		return __NAMESPACE__;
+		return null;
 	}
 }
 PHP
