@@ -3,9 +3,12 @@
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.3/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true"
-         defaultTestSuite="Yearly Tests"
+         defaultTestSuite="Framework,Yearly Tests"
 >
     <testsuites>
+        <testsuite name="Framework">
+            <directory suffix="Test.php">./tests/Framework</directory>
+        </testsuite>
         <testsuite name="Yearly Tests">
             <directory suffix="Test.php">./tests/Year*</directory>
         </testsuite>
